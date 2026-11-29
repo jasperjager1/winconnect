@@ -1,0 +1,8 @@
+{
+ "framework":null,"installCommand":"npm ci","buildCommand":"npm run build","outputDirectory":"dist",
+ "rewrites":[{"source":"/account","destination":"/index.html"}],
+ "headers":[{"source":"/(.*)","headers":[
+ {"key":"Referrer-Policy","value":"no-referrer"},{"key":"X-Frame-Options","value":"DENY"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"X-Robots-Tag","value":"noindex, nofollow"},
+ {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'"}
+ ]}]
+}
