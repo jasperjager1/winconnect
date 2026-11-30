@@ -38,3 +38,10 @@ test('Postgres adapter checks revision and returns conflicts without overwriting
  assert.equal(await db.save(12,{users:{}}),false);const [url,opts]=calls[0];assert.equal(url.searchParams.get('revision'),'eq.12');assert.equal(opts.method,'PATCH');assert.equal(JSON.parse(opts.body).revision,13);
  assert.equal(await db.identity('forged-cookie=value'),null);assert.equal(sessionToken('__Host-winconnect=a'),null);
 });
+test('Default invitation and recovery links verify the provider identity and recipient before setting a password',async()=>{
+ for(const action of ['invite','reset']){
+  const db=authDb();db.auth=async(path,data,method)=>method==='GET'?{...user,email:credentials.email}:{};
+  assert.equal((await authenticate(db,{...credentials,action,linkToken:'test-link'},'ip','')).status,200);
+  assert.equal((await authenticate(db,{...credentials,email:'different@example.test',action,linkToken:'test-link'},'ip','')).status,400);
+ }
+});
