@@ -45,3 +45,15 @@ test('Default invitation and recovery links verify the provider identity and rec
   assert.equal((await authenticate(db,{...credentials,email:'different@example.test',action,linkToken:'test-link'},'ip','')).status,400);
  }
 });
+
+test('Public joining sends a setup email without administrator approval and respects rate limits',async()=>{
+ const {access}=await import('../lib/access.mjs');
+ const sent=[];
+ const db={rpc:async()=>true,invite:async email=>sent.push(email)};
+ const body={action:'join',email:'  New@Example.test  '};
+ assert.equal((await access(db,body,'ip',null,{})).status,200);
+ assert.deepEqual(sent,['new@example.test']);
+ db.rpc=async()=>false;
+ assert.equal((await access(db,body,'ip',null,{})).status,429);
+ assert.equal(sent.length,1);
+});

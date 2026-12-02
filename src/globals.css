@@ -11,3 +11,12 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .modalbrand{width:30px;height:30px;margin-right:8px;border:1px solid var(--line);border-radius:5px}.dialoghead h2{flex:1}
 .authpage{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px}.authpanel{width:min(100%,440px);padding:clamp(22px,4vw,38px);border:1px solid var(--line);background:var(--surface);border-radius:10px}.authpanel h1{font-size:34px}.authbrand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:750;text-decoration:none;font-size:23px;letter-spacing:-1px;margin-bottom:34px}.authbrand img{width:35px}.authlinks{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.authlinks button{padding:2px 0;border:0;color:var(--green);font-size:12px}.workspace{padding:8px}
+
+.join-steps { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; }
+.join-steps h2, .onboarding h2 { margin: 0 0 .65rem; font-size: 1.2rem; }
+.join-steps ol { padding-left: 1.25rem; }
+.join-steps li + li { margin-top: .65rem; }
+.password-toggle { margin: 0 .5rem .5rem 0; }
+.notice { padding: .75rem; border: 1px solid var(--line); border-radius: .4rem; }
+.profile-preview { border-bottom: 1px solid var(--line); margin-bottom: 1rem; padding-bottom: .7rem; overflow-wrap: anywhere; }
+.profile-preview p { white-space: pre-wrap; }
